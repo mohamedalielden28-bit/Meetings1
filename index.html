@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أجندة مواعيد مكتب المدير العام — إدارة بلقاس التعليمية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#064e3b',
+            goldRoyal: '#d97706',
+          },
+          boxShadow: {
+            card: '0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04)',
+            emeraldGlow: '0 10px 25px -5px rgba(5, 150, 105, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Banner inspired by Access / Official Portal style */
+    .hero-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 42%, #0f172a 100%);
+      position: relative;
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(251, 191, 36, 0.16) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .gold-ribbon {
+      background: linear-gradient(90deg, #b45309 0%, #f59e0b 50%, #b45309 100%);
+    }
+
+    .module-header-emerald {
+      background: linear-gradient(180deg, #16a34a 0%, #15803d 55%, #065f46 100%);
+    }
+
+    .module-header-blue {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 55%, #1e3a8a 100%);
+    }
+
+    .now-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #e11d48;
+      z-index: 20;
+      pointer-events: none;
+      box-shadow: 0 0 8px rgba(225, 29, 72, 0.55);
+    }
+
+    .now-line::before {
+      content: 'الآن';
+      position: absolute;
+      right: 6px;
+      top: -11px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 9999px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    @keyframes continuousMarqueeRtl {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .marquee-viewport {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      direction: ltr;
+    }
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      will-change: transform;
+      animation: continuousMarqueeRtl 24s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Print styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+      th, td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 5px 7px !important;
+        color: #000 !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+    }
+    .print-only {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 left-5 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 no-print"></div>
+
+  <!-- Official Print Header (Visible only when printing) -->
+  <section class="print-only border-b-2 border-emerald-900 pb-4 mb-5">
+    <div class="flex items-start justify-between gap-4 text-xs">
+      <div class="space-y-0.5 font-bold">
+        <p>وزارة التربية والتعليم</p>
+        <p>مديرية التربية والتعليم بالدقهلية</p>
+        <p>إدارة بلقاس التعليمية — مكتب المدير العام</p>
+      </div>
+      <div class="text-center">
+        <h1 class="text-lg font-extrabold text-slate-900">أجندة مواعيد مكتب المدير العام</h1>
+        <p id="printDateRange" class="text-slate-600 font-bold mt-0.5"></p>
+      </div>
+      <div class="space-y-0.5 text-left font-semibold">
+        <p>وكيل أول الوزارة بالدقهلية: د. / خالد خلف قبيصى</p>
+        <p>مدير عام الإدارة: أ. / إيهاب فتح الله محمد القاضى</p>
+        <p>وكيل الإدارة: م. / محمد المهدى حافظ المهدى</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PORTAL / LOGIN SCREEN ==================== -->
+  <div id="portalScreen" class="min-h-screen flex flex-col bg-[#f1f5f9]">
+    <!-- Top Dark Bar -->
+    <div class="bg-slate-900 text-slate-200 text-xs sm:text-sm py-2.5 px-4 border-b border-amber-500/30">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 font-bold text-amber-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            أجندة مواعيد مكتب المدير العام
+          </span>
+          <span class="hidden md:inline text-slate-400">|</span>
+          <span class="hidden md:inline text-slate-300">إدارة بلقاس التعليمية — مديرية التربية والتعليم بالدقهلية</span>
+        </div>
+        <span class="text-xs font-bold text-emerald-300">البوابة الرسمية الرقمية 2026 / 2027</span>
+      </div>
+    </div>
+
+    <!-- Portal Hero + Login Card -->
+    <div class="flex-1 flex flex-col items-center justify-start">
+      <div class="hero-banner w-full text-white pt-10 pb-24 px-4 border-b-4 border-amber-500 shadow-lg">
+        <div class="max-w-4xl mx-auto text-center relative z-10 space-y-3">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-950/70 border border-amber-400/60 text-amber-300 text-xs sm:text-sm font-bold">
+            <span>الإصدار الإلكتروني الرسمي</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white drop-shadow">
+            أجندة مواعيد <span class="text-amber-400">المدير العام</span>
+          </h1>
+          <p class="text-sm sm:text-lg text-emerald-100 font-semibold">
+            منظومة تنظيم المواعيد والمقابلات الرسمية — إدارة بلقاس التعليمية بالدقهلية
+          </p>
+          <div class="inline-flex items-center justify-center px-5 py-2 rounded-xl bg-white/10 backdrop-blur-sm border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-extrabold shadow">
+            الأستاذ / إيهاب فتح الله محمد القاضى — مدير عام إدارة بلقاس التعليمية
+          </div>
+        </div>
+      </div>
+
+      <!-- Overlapping Login Card -->
+      <div class="w-full max-w-md px-4 -mt-16 z-20 mb-10">
+        <div class="bg-white rounded-2xl shadow-2xl border-2 border-emerald-600/80 overflow-hidden">
+          <div class="module-header-emerald text-white text-center py-3 px-4 font-extrabold text-lg border-b-2 border-amber-400">
+            بوابة تسجيل الدخول
+          </div>
+          <div class="p-6 space-y-4">
+            <form id="portalLoginForm" class="space-y-4">
+              <div>
+                <label for="usernameInput" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">اسم المستخدم:</label>
+                <input
+                  id="usernameInput"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="أدخل اسم المستخدم"
+                  class="w-full px-3.5 py-2.5 bg-slate-50 border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-600 focus:bg-white transition"
+                />
+              </div>
+              <div>
+                <label for="passwordInput" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">كلمة المرور:</label>
+                <div class="relative">
+                  <input
+                    id="passwordInput"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="أدخل كلمة المرور"
+                    class="w-full px-3.5 py-2.5 pl-11 bg-slate-50 border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-600 focus:bg-white transition"
+                  />
+                  <button
+                    id="togglePasswordBtn"
+                    type="button"
+                    aria-label="إظهار أو إخفاء كلمة المرور"
+                    class="absolute left-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-800 cursor-pointer"
+                  >
+                    <svg id="eyeOpenIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <svg id="eyeClosedIcon" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                    </svg>
+                  </button>
+                </div>
+                <p id="loginErrorMsg" class="hidden text-xs font-bold text-rose-600 mt-1.5">
+                  اسم المستخدم أو كلمة المرور غير صحيحة.
+                </p>
+              </div>
+              <button
+                type="submit"
+                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center justify-center gap-2"
+              >
+                <span>←</span>
+                <span>متابعة الدخول للمنظومة</span>
+              </button>
+            </form>
+
+            <!-- Continuous Credit Marquee -->
+            <div dir="rtl" class="rounded-xl bg-gradient-to-l from-slate-900 via-emerald-900 to-slate-900 border border-amber-400/50 py-2 px-1 shadow-sm">
+              <div class="marquee-viewport">
+                <div class="marquee-track text-xs font-extrabold text-amber-200 tracking-wide">
+                  <span class="px-6 inline-flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-300 shrink-0"></span>
+                    <span>التصميم وبرمجة : محمد على الدين احمد مكتب مدير عام إدارة بلقاس التعليمية</span>
+                    <span class="text-emerald-300 mx-1">•</span>
+                    <span class="text-white">أجندة مواعيد مكتب المدير العام — إدارة بلقاس التعليمية</span>
+                  </span>
+                  <span class="px-6 inline-flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-300 shrink-0"></span>
+                    <span>التصميم وبرمجة : محمد على الدين احمد مكتب مدير عام إدارة بلقاس التعليمية</span>
+                    <span class="text-emerald-300 mx-1">•</span>
+                    <span class="text-white">أجندة مواعيد مكتب المدير العام — إدارة بلقاس التعليمية</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Portal Footer -->
+    <footer class="mt-auto">
+      <div class="gold-ribbon text-slate-950 py-3 px-4 border-t-4 border-emerald-900">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-black">
+          <span>التصميم وبرمجة : محمد على الدين احمد مكتب مدير عام إدارة بلقاس التعليمية</span>
+          <span>أجندة مواعيد مكتب المدير العام — إدارة بلقاس التعليمية</span>
+          <span>أداء أسرع وإدارة أسهل</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MAIN DASHBOARD APPLICATION ==================== -->
+  <div id="dashboardApp" class="hidden min-h-screen flex-col">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-slate-900 text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-amber-500/30 no-print">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 font-bold text-amber-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            أجندة مواعيد مكتب المدير العام
+          </span>
+          <span class="hidden md:inline text-slate-400">|</span>
+          <span class="hidden md:inline text-slate-300">إدارة بلقاس التعليمية</span>
+          <span id="activeUserLabel" class="hidden px-2 py-0.5 rounded-full bg-emerald-900/80 border border-emerald-500/40 text-emerald-200 text-xs font-bold"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="copyDailySummary()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition cursor-pointer">
+            نسخ ملخص اليوم
+          </button>
+          <button type="button" onclick="exportCSV()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition cursor-pointer">
+            تصدير CSV
+          </button>
+          <button type="button" onclick="exportJSON()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition cursor-pointer">
+            تصدير JSON
+          </button>
+          <label class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition cursor-pointer">
+            استيراد JSON
+            <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+          </label>
+          <button type="button" onclick="window.print()" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white transition cursor-pointer">
+            طباعة
+          </button>
+          <button type="button" onclick="returnToPortal()" class="px-2.5 py-1 rounded-lg bg-amber-600/80 hover:bg-amber-500 text-slate-950 font-bold transition cursor-pointer">
+            خروج
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <header class="hero-banner text-white shadow-xl border-b-4 border-amber-500 no-print">
+      <div class="max-w-7xl mx-auto px-4 py-6 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div class="text-center lg:text-right space-y-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-950/70 border border-amber-400/60 text-amber-300 text-xs sm:text-sm font-bold">
+              <span>الإصدار الإلكتروني الرسمي</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white drop-shadow">
+              أجندة مواعيد <span class="text-amber-400">المدير العام</span>
+            </h1>
+            <p class="text-sm sm:text-lg text-emerald-100 font-semibold">
+              منظومة تنظيم المواعيد والمقابلات الرسمية — مديرية التربية والتعليم بالدقهلية (وكيل أول الوزارة: د. / خالد خلف قبيصى)
+            </p>
+            <div class="inline-flex items-center px-3.5 py-1 rounded-xl bg-white/10 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-extrabold">
+              الأستاذ / إيهاب فتح الله محمد القاضى — مدير عام إدارة بلقاس التعليمية
+            </div>
+          </div>
+
+          <!-- Academic Year Badge & Quick Action -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-800 flex items-center justify-center text-2xl font-black shadow-lg border border-emerald-300/40">
+                📅
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-emerald-200">العام الدراسي</div>
+                <div class="text-sm sm:text-base font-extrabold text-amber-300">2026 / 2027</div>
+              </div>
+            </div>
+            <button type="button" onclick="openAddModal()" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold shadow-lg transition transform hover:-translate-y-0.5 cursor-pointer flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <span>حجز موعد جديد (N)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Stats Row (4 Cards) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6">
+          <div class="bg-white/95 text-slate-900 rounded-2xl p-4 shadow-card border-r-4 border-emerald-600">
+            <div class="text-xs font-bold text-slate-500">مواعيد اليوم المحدد</div>
+            <div id="stat-day-count" class="text-2xl sm:text-3xl font-black text-emerald-800 mt-1">0</div>
+            <div id="stat-day-label" class="text-[11px] text-slate-500 mt-1">---</div>
+          </div>
+          <div class="bg-white/95 text-slate-900 rounded-2xl p-4 shadow-card border-r-4 border-sky-600">
+            <div class="text-xs font-bold text-slate-500">مؤكدة / جارية الآن</div>
+            <div id="stat-confirmed" class="text-2xl sm:text-3xl font-black text-sky-700 mt-1">0</div>
+            <div class="text-[11px] text-slate-500 mt-1">مواعيد نشطة باليوم</div>
+          </div>
+          <div class="bg-white/95 text-slate-900 rounded-2xl p-4 shadow-card border-r-4 border-amber-500">
+            <div class="text-xs font-bold text-slate-500">مواعيد عاجلة</div>
+            <div id="stat-urgent" class="text-2xl sm:text-3xl font-black text-amber-700 mt-1">0</div>
+            <div class="text-[11px] text-slate-500 mt-1">أولوية قصوى</div>
+          </div>
+          <div id="kpiConflictCard" class="bg-white/95 text-slate-900 rounded-2xl p-4 shadow-card border-r-4 border-indigo-600">
+            <div class="text-xs font-bold text-slate-500">ساعات محجوزة / تعارضات</div>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="stat-hours" class="text-2xl sm:text-3xl font-black text-indigo-700">0</span>
+              <span class="text-xs font-bold text-slate-500">ساعة</span>
+              <span id="stat-conflicts-badge" class="hidden mr-auto px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-black">0 تعارض</span>
+            </div>
+            <div id="stat-conflicts-sub" class="text-[11px] text-slate-500 mt-1">لا توجد تعارضات زمنية</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Navigation Tabs -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm no-print">
+      <div class="max-w-7xl mx-auto px-4 overflow-x-auto custom-scrollbar">
+        <div class="flex items-center justify-between gap-4 py-2.5 min-w-max">
+          <div class="flex items-center gap-1.5" id="navTabs">
+            <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-emerald-700 text-white shadow">
+              لوحة التحكم الرئيسية
+            </button>
+            <button type="button" data-tab="day" onclick="switchTab('day')" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100">
+              الجدول الزمني اليومي
+            </button>
+            <button type="button" data-tab="week" onclick="switchTab('week')" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100">
+              العرض الأسبوعي (السبت – الخميس)
+            </button>
+            <button type="button" data-tab="list" onclick="switchTab('list')" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100">
+              السجل الشامل والفرز
+            </button>
+            <button type="button" data-tab="analytics" onclick="switchTab('analytics')" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100">
+              الإحصائيات والتوزيع
+            </button>
+          </div>
+          <!-- Quick Date Picker inside nav bar -->
+          <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1">
+            <button type="button" onclick="shiftDate(-1)" class="px-2 py-1 rounded-lg hover:bg-slate-200 font-black text-xs cursor-pointer">‹</button>
+            <input id="selectedDate" type="date" onchange="renderAgenda()" class="bg-transparent text-xs font-extrabold text-slate-800 focus:outline-none cursor-pointer" />
+            <button type="button" onclick="shiftDate(1)" class="px-2 py-1 rounded-lg hover:bg-slate-200 font-black text-xs cursor-pointer">›</button>
+            <button type="button" onclick="goToday()" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold cursor-pointer">اليوم</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+
+      <!-- Conflict Alert Banner -->
+      <section id="conflictAlertBanner" class="no-print hidden bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 text-rose-900 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="font-extrabold text-sm flex items-center gap-2">
+              <span>⚠️ تنبيه: يوجد تضارب زمني في مواعيد هذا اليوم!</span>
+            </p>
+            <p id="conflictDetailsText" class="text-xs mt-1 text-rose-800"></p>
+          </div>
+          <button type="button" onclick="openAddModal()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0 cursor-pointer">
+            إعادة جدولة / فحص وقت متاح
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 1: DASHBOARD (MICROSOFT ACCESS STYLE) ==================== -->
+      <section id="tab-dashboard" class="tab-panel space-y-6">
+        <!-- Top 3-Column Grid (3 / 6 / 3) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- Right Column: وحدات الإدارة السريعة -->
+          <div class="lg:col-span-3 bg-white rounded-2xl overflow-hidden shadow-card border-2 border-emerald-600/80">
+            <div class="module-header-emerald text-white text-center py-3 px-4 font-extrabold text-lg border-b-2 border-amber-400">
+              وحدات الإدارة السريعة
+            </div>
+            <div class="p-3 space-y-2">
+              <button type="button" onclick="openAddModal()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-sm font-black text-amber-950 transition cursor-pointer">
+                <span>+ حجز موعد جديد</span>
+                <span>➕</span>
+              </button>
+              <button type="button" onclick="switchTab('day')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-sm font-bold text-slate-800 transition cursor-pointer">
+                <span>الجدول الزمني اليومي</span>
+                <span>🗓️</span>
+              </button>
+              <button type="button" onclick="switchTab('week')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-sm font-bold text-slate-800 transition cursor-pointer">
+                <span>العرض الأسبوعي (السبت-الخميس)</span>
+                <span>📆</span>
+              </button>
+              <button type="button" onclick="switchTab('list')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-sm font-bold text-slate-800 transition cursor-pointer">
+                <span>السجل الشامل والفرز</span>
+                <span>📋</span>
+              </button>
+              <button type="button" onclick="switchTab('analytics')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-sm font-bold text-slate-800 transition cursor-pointer">
+                <span>الإحصائيات والتوزيع</span>
+                <span>📊</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center Column: لوحة التحكم الرئيسية (Live Search + Table) -->
+          <div class="lg:col-span-6 bg-white rounded-2xl overflow-hidden shadow-card border-2 border-blue-700">
+            <div class="module-header-blue text-white text-center py-3 px-4 border-b-2 border-amber-400">
+              <h2 class="font-black text-lg sm:text-xl">مرحباً بك في لوحة التحكم الرئيسية</h2>
+              <p class="text-xs sm:text-sm text-sky-100 mt-0.5">ابحث في مواعيد اليوم وانقر مرتين على أي صف لفتح وتعديل تفاصيل الموعد</p>
+            </div>
+            <div class="p-4 space-y-4">
+              <div class="relative flex flex-col sm:flex-row gap-2">
+                <div class="relative flex-1">
+                  <input
+                    type="text"
+                    id="dashboardSearchInput"
+                    oninput="renderDashboardTable()"
+                    placeholder="ابحث بالزائر، الجهة، الموضوع، أو القاعة..."
+                    class="w-full rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none py-2.5 pr-10 pl-4 text-sm font-semibold text-slate-800"
+                  />
+                  <svg class="w-5 h-5 text-slate-400 absolute right-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                </div>
+                <select id="dashboardTypeFilter" onchange="renderDashboardTable()" class="rounded-xl border-2 border-slate-300 focus:border-blue-600 px-3 py-2.5 text-sm font-bold text-slate-700 bg-slate-50">
+                  <option value="الكل">كل الأنواع</option>
+                </select>
+              </div>
+
+              <div class="overflow-x-auto rounded-xl border border-slate-200 custom-scrollbar max-h-[340px]">
+                <table class="w-full text-right text-sm border-collapse min-w-[520px]">
+                  <thead class="sticky top-0 z-10">
+                    <tr class="bg-emerald-700 text-white text-xs sm:text-sm">
+                      <th class="py-2.5 px-3 font-extrabold">الوقت</th>
+                      <th class="py-2.5 px-3 font-extrabold">الزائر / الجهة</th>
+                      <th class="py-2.5 px-3 font-extrabold">النوع</th>
+                      <th class="py-2.5 px-3 font-extrabold">الحالة</th>
+                      <th class="py-2.5 px-3 font-extrabold text-center">إجراء</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboardAppointmentsBody" class="divide-y divide-slate-200 bg-white"></tbody>
+                </table>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                <span id="dashboardResultCount">عرض 0 موعد</span>
+                <button type="button" onclick="switchTab('day')" class="text-blue-700 hover:underline cursor-pointer">فتح الجدول الزمني الكامل ←</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left Column: الطباعة والتصدير -->
+          <div class="lg:col-span-3 bg-white rounded-2xl overflow-hidden shadow-card border-2 border-emerald-600/80">
+            <div class="module-header-emerald text-white text-center py-3 px-4 font-extrabold text-lg border-b-2 border-amber-400">
+              الطباعة والتصدير
+            </div>
+            <div class="p-3 space-y-2">
+              <button type="button" onclick="window.print()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-xs sm:text-sm font-bold text-slate-800 transition cursor-pointer">
+                <span>طباعة جدول اليوم A4</span>
+                <span>🖨️</span>
+              </button>
+              <button type="button" onclick="copyDailySummary()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs sm:text-sm font-bold text-sky-900 transition cursor-pointer">
+                <span>نسخ ملخص اليوم (واتساب)</span>
+                <span>📲</span>
+              </button>
+              <button type="button" onclick="exportCSV()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-xs sm:text-sm font-bold text-emerald-900 transition cursor-pointer">
+                <span>تصدير الأجندة CSV</span>
+                <span>📥</span>
+              </button>
+              <button type="button" onclick="exportJSON()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-xs sm:text-sm font-bold text-amber-900 transition cursor-pointer">
+                <span>تصدير نسخة احتياطية JSON</span>
+                <span>💾</span>
+              </button>
+              <button type="button" id="notifPermBtn" onclick="requestNotificationPermission()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-800 transition cursor-pointer">
+                <span>تفعيل التنبيهات الصوتية</span>
+                <span>🔔</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 4-Column Modules Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Module 1: التصفية السريعة حسب النوع -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-card border-2 border-emerald-600/80">
+            <div class="module-header-emerald text-white text-center py-2.5 px-3 font-extrabold border-b-2 border-amber-400">
+              التصفية السريعة حسب النوع
+            </div>
+            <div class="p-3 grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="jumpToFilter('type', 'مقابلة رسمية')" class="px-2 py-2 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer">مقابلة رسمية</button>
+              <button type="button" onclick="jumpToFilter('type', 'لجنة / اجتماع')" class="px-2 py-2 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer">لجنة / اجتماع</button>
+              <button type="button" onclick="jumpToFilter('type', 'زيارة ميدانية')" class="px-2 py-2 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer">زيارة ميدانية</button>
+              <button type="button" onclick="jumpToFilter('type', 'متابعة امتحانات / كنترول')" class="px-2 py-2 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer">امتحانات / كنترول</button>
+              <button type="button" onclick="jumpToFilter('type', 'شكوى / ولي أمر')" class="px-2 py-2 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer">شكوى / ولي أمر</button>
+              <button type="button" onclick="jumpToFilter('type', 'أمن وسلامة / طوارئ')" class="px-2 py-2 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer">أمن وسلامة</button>
+            </div>
+          </div>
+
+          <!-- Module 2: حالة المواعيد -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-card border-2 border-emerald-600/80">
+            <div class="module-header-emerald text-white text-center py-2.5 px-3 font-extrabold border-b-2 border-amber-400">
+              حالة المواعيد
+            </div>
+            <div class="p-3 flex flex-wrap gap-1.5">
+              <button type="button" onclick="jumpToFilter('status', 'مؤكد')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-extrabold text-emerald-900 cursor-pointer">مؤكد</button>
+              <button type="button" onclick="jumpToFilter('status', 'قيد الانتظار')" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-extrabold text-amber-900 cursor-pointer">قيد الانتظار</button>
+              <button type="button" onclick="jumpToFilter('status', 'جارية الآن')" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-extrabold text-sky-900 cursor-pointer">جارية الآن</button>
+              <button type="button" onclick="jumpToFilter('status', 'منتهي')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-extrabold text-slate-800 cursor-pointer">منتهي</button>
+              <button type="button" onclick="jumpToFilter('status', 'مؤجل')" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-xs font-extrabold text-stone-700 cursor-pointer">مؤجل</button>
+            </div>
+          </div>
+
+          <!-- Module 3: الفترات المتاحة اليوم -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-card border-2 border-emerald-600/80">
+            <div class="module-header-emerald text-white text-center py-2.5 px-3 font-extrabold border-b-2 border-amber-400">
+              الفترات المتاحة اليوم
+            </div>
+            <div class="p-3 space-y-2">
+              <div id="dashFreeSlotsList" class="flex flex-wrap gap-1.5"></div>
+              <button type="button" onclick="switchTab('day')" class="w-full py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+                عرض كافة الفترات المتاحة ←
+              </button>
+            </div>
+          </div>
+
+          <!-- Module 4: قيادة الإدارة والإشراف -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-card border-2 border-emerald-600/80">
+            <div class="module-header-emerald text-white text-center py-2.5 px-3 font-extrabold border-b-2 border-amber-400">
+              قيادة الإدارة والإشراف
+            </div>
+            <div class="p-3 space-y-2 text-[11px] font-bold">
+              <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="text-slate-500">وكيل أول الوزارة بالدقهلية</div>
+                <div class="text-emerald-950 font-black">د. / خالد خلف قبيصى</div>
+              </div>
+              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200">
+                <div class="text-slate-500">مدير عام إدارة بلقاس التعليمية</div>
+                <div class="text-sky-950 font-black">أ. / إيهاب فتح الله محمد القاضى</div>
+              </div>
+              <div class="p-2 rounded-xl bg-amber-50 border border-amber-200">
+                <div class="text-slate-500">وكيل إدارة بلقاس التعليمية</div>
+                <div class="text-amber-950 font-black">م. / محمد المهدى حافظ المهدى</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: DAY TIMELINE ==================== -->
+      <section id="tab-day" class="tab-panel hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 bg-white print-card rounded-2xl shadow-card border-2 border-emerald-600/40 overflow-hidden relative">
+            <div class="module-header-emerald text-white px-5 py-3.5 border-b-2 border-amber-400 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-black text-base sm:text-lg">
+                  الجدول الزمني اليومي (<span id="timelineDateTitle"></span>)
+                </h2>
+                <p class="text-xs text-emerald-100">ساعات العمل الرسمية: 08:00 ص — 03:00 م (انقر على أي فترة فارغة للحجز الفوري)</p>
+              </div>
+              <span class="text-xs font-black px-3 py-1 rounded-full bg-amber-400 text-slate-950">
+                منع التضارب الذكي مفعّل
+              </span>
+            </div>
+            <div id="timelineContainer" class="relative divide-y divide-slate-100"></div>
+          </div>
+
+          <div class="no-print lg:col-span-4 space-y-5">
+            <div class="bg-white rounded-2xl p-5 shadow-card border-2 border-emerald-600/40 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-black text-emerald-950 text-sm">الفترات المتاحة للحجز</h3>
+                <span id="freeSlotsCount" class="text-xs font-black text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">0</span>
+              </div>
+              <p class="text-xs text-slate-500">انقر على أي فترة خالية لحجز موعد بدون تضارب.</p>
+              <div id="freeSlotsList" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-200 space-y-3">
+              <h3 class="font-black text-slate-900 text-sm">قائمة مواعيد اليوم</h3>
+              <div id="dayAppointmentsList" class="space-y-2.5"></div>
+              <div id="emptyDayList" class="hidden text-center py-6 text-xs text-slate-400 font-bold">
+                لا توجد مواعيد مسجلة في هذا اليوم.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: WEEK VIEW (SAT - THU) ==================== -->
+      <section id="tab-week" class="tab-panel hidden">
+        <div class="bg-white print-card rounded-2xl shadow-card border-2 border-emerald-600/80 overflow-hidden">
+          <div class="module-header-emerald text-white px-5 py-4 border-b-2 border-amber-400 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-black text-lg">العرض الأسبوعي (السبت إلى الخميس)</h2>
+              <p id="weekRangeLabel" class="text-xs text-emerald-100"></p>
+            </div>
+            <span class="text-xs font-black text-slate-950 bg-amber-400 px-3 py-1 rounded-full">مراجعة أسبوعية</span>
+          </div>
+          <div id="weekGridContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-slate-200"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: LIST / REGISTRY ==================== -->
+      <section id="tab-list" class="tab-panel hidden space-y-5">
+        <!-- Filters Control Panel -->
+        <div class="no-print bg-white rounded-2xl border-2 border-emerald-600/30 shadow-card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <h2 class="text-base sm:text-lg font-black text-emerald-950">السجل الشامل للمواعيد والبحث المتقدم</h2>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="resetDemoData()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">استعادة الافتراضي</button>
+              <button type="button" onclick="clearAllAppointments()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">حذف الكل</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="lg:col-span-2">
+              <label class="block text-xs font-bold text-slate-600 mb-1">بحث سريع <kbd class="text-[10px] text-slate-400">/</kbd></label>
+              <input id="searchInput" type="text" oninput="renderAgenda()" placeholder="الزائر، الجهة، الموضوع، القاعة..." class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-semibold focus:outline-none focus:border-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">نوع الموعد</label>
+              <select id="filterType" onchange="renderAgenda()" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white focus:outline-none focus:border-emerald-600">
+                <option value="الكل">كل الأنواع</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">الحالة</label>
+              <select id="filterStatus" onchange="renderAgenda()" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white focus:outline-none focus:border-emerald-600">
+                <option value="الكل">كل الحالات</option>
+                <option value="مؤكد">مؤكد</option>
+                <option value="قيد الانتظار">قيد الانتظار</option>
+                <option value="جارية الآن">جارية الآن</option>
+                <option value="منتهي">منتهي</option>
+                <option value="مؤجل">مؤجل</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">الأولوية / الفرز</label>
+              <div class="flex gap-1.5">
+                <select id="filterPriority" onchange="renderAgenda()" class="w-1/2 px-2 py-2 rounded-xl border-2 border-slate-300 text-xs font-bold bg-white">
+                  <option value="الكل">الكل</option>
+                  <option value="عاجل">عاجل</option>
+                  <option value="مهم">مهم</option>
+                  <option value="عادي">عادي</option>
+                </select>
+                <select id="sortBySelect" onchange="renderAgenda()" class="w-1/2 px-2 py-2 rounded-xl border-2 border-slate-300 text-xs font-bold bg-white">
+                  <option value="date-asc">بالتاريخ</option>
+                  <option value="priority">بالأولوية</option>
+                  <option value="status">بالحالة</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white print-card rounded-2xl shadow-card border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-sm text-right border-collapse min-w-[760px]">
+              <thead class="bg-slate-900 text-white text-xs font-bold">
+                <tr>
+                  <th class="px-4 py-3">التاريخ والوقت</th>
+                  <th class="px-4 py-3">الزائر / الجهة</th>
+                  <th class="px-4 py-3">النوع</th>
+                  <th class="px-4 py-3">الموضوع</th>
+                  <th class="px-4 py-3">الأولوية</th>
+                  <th class="px-4 py-3">الحالة</th>
+                  <th class="no-print px-4 py-3 text-center">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="registryTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: ANALYTICS ==================== -->
+      <section id="tab-analytics" class="tab-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl shadow-card border-2 border-emerald-600/80 overflow-hidden">
+            <div class="module-header-emerald text-white px-5 py-3.5 border-b-2 border-amber-400 flex justify-between items-center font-black">
+              <span>توزيع مواعيد اليوم حسب النوع</span>
+              <span id="typeDistSummary" class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <div id="typeDistributionBars" class="p-5 space-y-3 text-xs"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-card border-2 border-emerald-600/80 overflow-hidden">
+            <div class="module-header-emerald text-white px-5 py-3.5 border-b-2 border-amber-400 flex justify-between items-center font-black">
+              <span>توزيع مواعيد اليوم حسب الحالة</span>
+              <span id="statusDistSummary" class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <div id="statusDistributionBars" class="p-5 flex flex-wrap gap-2.5 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer Ribbon -->
+    <footer class="mt-auto no-print">
+      <div class="gold-ribbon text-slate-950 py-3 px-4 border-t-4 border-emerald-900">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-black">
+          <span>التصميم وبرمجة : محمد على الدين احمد مكتب مدير عام إدارة بلقاس التعليمية</span>
+          <span>أجندة مواعيد مكتب المدير العام — إدارة بلقاس التعليمية</span>
+          <span>أداء أسرع وإدارة أسهل</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== DUE ALERT MODAL ==================== -->
+  <div id="dueAlertModal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border-2 border-amber-500 overflow-hidden">
+      <div class="module-header-emerald text-white px-5 py-4 border-b-2 border-amber-400 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🔔</span>
+          <h3 class="font-black text-base">تنبيه: حان وقت الموعد!</h3>
+        </div>
+        <button type="button" onclick="dismissDueAlert()" class="text-white hover:text-amber-300 text-xl font-bold px-2 cursor-pointer">×</button>
+      </div>
+      <div class="p-5 space-y-3 text-sm">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+          <span id="dueAlertTime" class="text-emerald-800 font-black"></span>
+          <span id="dueAlertType" class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200"></span>
+        </div>
+        <p id="dueAlertVisitor" class="text-lg font-black text-slate-900"></p>
+        <p id="dueAlertTopic" class="text-slate-700 leading-relaxed"></p>
+        <p id="dueAlertMeta" class="text-xs text-slate-500"></p>
+        <p id="dueAlertNotes" class="text-xs text-slate-500"></p>
+        <div class="pt-3 flex flex-wrap items-center justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="markActiveDueAsOngoing()" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold cursor-pointer">
+            بدء (جارية الآن)
+          </button>
+          <button type="button" onclick="snoozeDueAlert(5)" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold cursor-pointer">
+            تذكير بعد 5 دقائق
+          </button>
+          <button type="button" onclick="dismissDueAlert()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+            تم الاطلاع
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT APPOINTMENT MODAL ==================== -->
+  <div id="apptModal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl border-2 border-emerald-600 overflow-hidden my-auto">
+      <div class="module-header-emerald text-white px-6 py-4 border-b-2 border-amber-400 flex items-center justify-between">
+        <h3 id="modalTitle" class="font-black text-lg">حجز موعد جديد</h3>
+        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <form id="apptForm" onsubmit="saveAppointment(event)" class="p-6 space-y-4">
+        <input type="hidden" id="apptId" />
+
+        <!-- Voice Dictation Bar -->
+        <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="text-xs text-emerald-950">
+            <p class="font-extrabold flex items-center gap-1.5">
+              <span>🎤 الإدخال الصوتي (عربي)</span>
+              <span id="voiceStatusBadge" class="px-2 py-0.5 rounded-full bg-white border border-emerald-200 text-[11px] font-bold text-emerald-800">جاهز</span>
+            </p>
+            <p id="voiceTranscriptPreview" class="text-[11px] text-emerald-800 mt-0.5">
+              مثال: «مقابلة مدير مدرسة بلقاس الساعة ١١ لمدة ٤٥ دقيقة»
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="voiceDictateBtn" onclick="toggleVoiceDictation('smart')" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition cursor-pointer">
+              🎙️ إملاء الموعد
+            </button>
+            <button type="button" onclick="toggleVoiceDictation('topic')" class="px-2.5 py-2 rounded-xl bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold transition cursor-pointer">
+              الموضوع فقط
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">التاريخ *</label>
+            <input id="apptDate" required type="date" onchange="checkConflictLive()" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">وقت البداية *</label>
+            <input id="apptStart" required type="time" onchange="checkConflictLive()" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">المدة (دقيقة) *</label>
+            <select id="apptDuration" onchange="checkConflictLive()" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white">
+              <option value="15">15 دقيقة</option>
+              <option value="30" selected>30 دقيقة</option>
+              <option value="45">45 دقيقة</option>
+              <option value="60">60 دقيقة (ساعة)</option>
+              <option value="90">90 دقيقة</option>
+              <option value="120">120 دقيقة (ساعتان)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live Conflict Checker Box -->
+        <div id="liveConflictBox" class="hidden rounded-2xl p-3.5 border text-xs space-y-2"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اسم الزائر / الجهة *</label>
+            <input id="apptVisitor" required type="text" placeholder="مثال: مدير مدرسة بلقاس الإعدادية" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">نوع الموعد</label>
+            <select id="apptType" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">موضوع المقابلة / الاجتماع *</label>
+          <input id="apptTopic" required type="text" placeholder="ملخص واضح لسبب الموعد" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-semibold" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الحالة</label>
+            <select id="apptStatus" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white">
+              <option value="مؤكد">مؤكد</option>
+              <option value="قيد الانتظار">قيد الانتظار</option>
+              <option value="جارية الآن">جارية الآن</option>
+              <option value="منتهي">منتهي</option>
+              <option value="مؤجل">مؤجل</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الأولوية</label>
+            <select id="apptPriority" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white">
+              <option value="عادي">عادي</option>
+              <option value="مهم">مهم</option>
+              <option value="عاجل">عاجل</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">التكرار (للحجز الجديد)</label>
+            <select id="apptRepeat" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-bold bg-white">
+              <option value="none">بدون تكرار</option>
+              <option value="daily">يومي (حتى نهاية الأسبوع)</option>
+              <option value="weekly">أسبوعي (4 أسابيع)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">رقم التواصل / القاعة</label>
+            <input id="apptContact" type="text" placeholder="مثال: قاعة الاجتماعات أو 010xxxxxxxx" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات / مرفقات</label>
+            <input id="apptNotes" type="text" placeholder="مثال: إحضار ملف العجز أو كشف الأسماء" class="w-full px-3 py-2 rounded-xl border-2 border-slate-300 text-sm font-semibold" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+            <input id="allowOverrideConflict" type="checkbox" class="rounded accent-rose-600" />
+            <span>السماح بالحجز رغم التعارض (حالة طارئة)</span>
+          </label>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer">
+              إلغاء
+            </button>
+            <button id="saveApptBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-black shadow cursor-pointer">
+              تأكيد وحفظ الموعد
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'belqas_gm_agenda_v2';
+
+    const APPOINTMENT_TYPES = [
+      'مقابلة رسمية',
+      'لجنة / اجتماع',
+      'زيارة ميدانية',
+      'شكوى / ولي أمر',
+      'اتصال / فيديو',
+      'حفلة',
+      'تقييم مسابقة',
+      'متابعة امتحانات / كنترول',
+      'أمن وسلامة / طوارئ',
+      'شؤون قانونية / تحقيقات',
+      'تنسيق مع المديرية / الوزارة',
+      'تكريم / مبادرة',
+      'مؤتمر / ندوة',
+      'توجيه / إشراف',
+      'بث مباشر / إعلام',
+      'صيانة / مشروعات',
+      'مقابلة خاصة / مواطن'
+    ];
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      const local = new Date(now.getTime() - offset * 60000);
+      return local.toISOString().split('T')[0];
+    }
+
+    function addDaysISO(isoDate, days) {
+      const d = new Date(isoDate + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      const offset = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - offset * 60000);
+      return local.toISOString().split('T')[0];
+    }
+
+    function timeToMinutes(hhmm) {
+      const [h, m] = String(hhmm || '00:00').split(':').map(Number);
+      return (h || 0) * 60 + (m || 0);
+    }
+
+    function minutesToTime(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function formatArabicTime(hhmm) {
+      const mins = timeToMinutes(hhmm);
+      const h24 = Math.floor(mins / 60);
+      const m = mins % 60;
+      const period = h24 >= 12 ? 'م' : 'ص';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${period}`;
+    }
+
+    function normalizeArabicDigits(str) {
+      const map = {
+        '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
+        '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9',
+        '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4',
+        '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9'
+      };
+      return String(str || '').replace(/[٠-٩۰-۹]/g, ch => map[ch] || ch);
+    }
+
+    const DEFAULT_APPOINTMENTS = [
+      {
+        id: 'ag-1',
+        date: getTodayISO(),
+        start: '09:00',
+        duration: 45,
+        visitor: 'توجيه عام الرياضيات والعلوم',
+        type: 'لجنة / اجتماع',
+        topic: 'مراجعة خطة الزيارات الميدانية لمدارس بلقاس',
+        status: 'مؤكد',
+        priority: 'مهم',
+        contact: 'قاعة الاجتماعات الرئيسية',
+        notes: 'إحضار تقرير المتابعة'
+      },
+      {
+        id: 'ag-2',
+        date: getTodayISO(),
+        start: '10:30',
+        duration: 30,
+        visitor: 'مدير مدرسة بلقاس الثانوية للبنين',
+        type: 'مقابلة رسمية',
+        topic: 'عرض موقف عجز هيئة التدريس لمادة الفيزياء',
+        status: 'مؤكد',
+        priority: 'عاجل',
+        contact: 'مكتب المدير العام',
+        notes: 'مع إحضار الجدول المدرسي'
+      },
+      {
+        id: 'ag-3',
+        date: getTodayISO(),
+        start: '12:00',
+        duration: 60,
+        visitor: 'الشؤون القانونية والمتابعة',
+        type: 'لجنة / اجتماع',
+        topic: 'فحص الشكاوى العاجلة الواردة من المديرية',
+        status: 'قيد الانتظار',
+        priority: 'عاجل',
+        contact: 'غرفة الاجتماعات الفرعية',
+        notes: 'ملفات سرية'
+      },
+      {
+        id: 'ag-4',
+        date: getTodayISO(),
+        start: '13:30',
+        duration: 45,
+        visitor: 'إدارة التخطيط والمشروعات',
+        type: 'زيارة ميدانية',
+        topic: 'متابعة أعمال الصيانة البسيطة قبل الفصل الدراسي الثاني',
+        status: 'مؤكد',
+        priority: 'عادي',
+        contact: 'ميداني — مدارس الإدارة',
+        notes: 'التنسيق مع الأمن'
+      }
+    ];
+
+    let appointments = [];
+    let currentTab = 'dashboard';
+    let speechRecognition = null;
+    let isListeningVoice = false;
+    let voiceTargetMode = 'smart';
+    let notifiedKeys = new Set();
+    let activeDueAppointment = null;
+    let alertSnoozeMap = {};
+
+    function showToast(msg, type = 'success') {
+      const wrap = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl shadow-xl border-r-4 text-sm font-bold text-white ${type === 'error' ? 'bg-rose-700 border-rose-400' : 'bg-emerald-900 border-amber-400'}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed)) {
+          appointments = parsed.map(a => ({
+            ...a,
+            priority: a.priority || 'عادي',
+            contact: a.contact || ''
+          }));
+        } else {
+          appointments = [...DEFAULT_APPOINTMENTS];
+        }
+      } catch {
+        appointments = [...DEFAULT_APPOINTMENTS];
+        showToast('تعذر قراءة التخزين المحلي، تم تحميل البيانات الافتراضية', 'error');
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appointments));
+      } catch {
+        showToast('تعذر حفظ المواعيد محلياً في المتصفح', 'error');
+      }
+    }
+
+    // ==================== PORTAL LOGIC ====================
+    document.getElementById('togglePasswordBtn').addEventListener('click', () => {
+      const inp = document.getElementById('passwordInput');
+      const isPwd = inp.type === 'password';
+      inp.type = isPwd ? 'text' : 'password';
+      document.getElementById('eyeOpenIcon').classList.toggle('hidden', isPwd);
+      document.getElementById('eyeClosedIcon').classList.toggle('hidden', !isPwd);
+    });
+
+    document.getElementById('portalLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('usernameInput').value.trim();
+      const p = document.getElementById('passwordInput').value.trim();
+      if (u !== 'Mohamed' || p !== '1985') {
+        document.getElementById('loginErrorMsg').classList.remove('hidden');
+        showToast('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
+        return;
+      }
+      document.getElementById('loginErrorMsg').classList.add('hidden');
+      document.getElementById('portalScreen').classList.add('hidden');
+      document.getElementById('dashboardApp').classList.remove('hidden');
+      document.getElementById('dashboardApp').classList.add('flex');
+      const lbl = document.getElementById('activeUserLabel');
+      lbl.textContent = `المستخدم: ${u}`;
+      lbl.classList.remove('hidden');
+      renderAgenda();
+      showToast(`مرحباً بك يا ${u} في منظومة أجندة مواعيد المدير العام`);
+    });
+
+    function returnToPortal() {
+      document.getElementById('dashboardApp').classList.add('hidden');
+      document.getElementById('dashboardApp').classList.remove('flex');
+      document.getElementById('portalScreen').classList.remove('hidden');
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById(`tab-${tabName}`);
+      if (panel) panel.classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-tab px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer bg-emerald-700 text-white shadow'
+          : 'nav-tab px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100';
+      });
+      renderAgenda();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToFilter(kind, value) {
+      if (kind === 'type') document.getElementById('filterType').value = value;
+      if (kind === 'status') document.getElementById('filterStatus').value = value;
+      switchTab('list');
+    }
+
+    // ==================== CONFLICTS ====================
+    function findConflicts(date, start, duration, excludeId = null) {
+      const s1 = timeToMinutes(start);
+      const e1 = s1 + Number(duration || 30);
+      return appointments.filter(a => {
+        if (a.date !== date) return false;
+        if (excludeId && a.id === excludeId) return false;
+        if (a.status === 'مؤجل' || a.status === 'منتهي') return false;
+        const s2 = timeToMinutes(a.start);
+        const e2 = s2 + Number(a.duration || 30);
+        return s1 < e2 && e1 > s2;
+      });
+    }
+
+    function suggestAvailableSlot(date, start, duration, excludeId = null) {
+      const dur = Number(duration || 30);
+      const preferred = timeToMinutes(start);
+      const minWork = 8 * 60;
+      const maxWork = 15 * 60;
+      for (let m = Math.max(minWork, preferred); m + dur <= maxWork; m += 15) {
+        const hhmm = minutesToTime(m);
+        if (findConflicts(date, hhmm, dur, excludeId).length === 0) return hhmm;
+      }
+      for (let m = minWork; m + dur <= maxWork; m += 15) {
+        const hhmm = minutesToTime(m);
+        if (findConflicts(date, hhmm, dur, excludeId).length === 0) return hhmm;
+      }
+      return null;
+    }
+
+    function checkConflictLive() {
+      const id = document.getElementById('apptId').value || null;
+      const date = document.getElementById('apptDate').value;
+      const start = document.getElementById('apptStart').value;
+      const duration = Number(document.getElementById('apptDuration').value || 30);
+      const allowOverride = document.getElementById('allowOverrideConflict').checked;
+      const box = document.getElementById('liveConflictBox');
+      const saveBtn = document.getElementById('saveApptBtn');
+
+      if (!date || !start) {
+        box.classList.add('hidden');
+        saveBtn.disabled = false;
+        return;
+      }
+
+      const conflicts = findConflicts(date, start, duration, id);
+      if (conflicts.length === 0) {
+        box.className = 'rounded-2xl p-3.5 border text-xs space-y-1 bg-emerald-50 border-emerald-200 text-emerald-900';
+        box.innerHTML = '<p class="font-extrabold">✓ الوقت متاح ولا يوجد أي تضارب مع مواعيد أخرى.</p>';
+        box.classList.remove('hidden');
+        saveBtn.disabled = false;
+        return;
+      }
+
+      const suggestion = suggestAvailableSlot(date, start, duration, id);
+      const listHtml = conflicts
+        .map(c => `<li>• ${escapeHTML(c.visitor)} (${formatArabicTime(c.start)} — ${c.duration} د)</li>`)
+        .join('');
+
+      box.className = 'rounded-2xl p-3.5 border text-xs space-y-2 bg-rose-50 border-rose-300 text-rose-950';
+      box.innerHTML = `
+        <p class="font-extrabold">⚠️ تعارض زمني مع (${conflicts.length}) موعد:</p>
+        <ul class="space-y-0.5 pr-2">${listHtml}</ul>
+        ${suggestion ? `
+          <div class="pt-1 flex flex-wrap items-center gap-2">
+            <span>أقرب وقت متاح: <strong>${formatArabicTime(suggestion)}</strong></span>
+            <button type="button" onclick="applySuggestedSlot('${suggestion}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-bold cursor-pointer">
+              تطبيق الوقت المتاح
+            </button>
+          </div>
+        ` : '<p class="text-rose-700 font-bold">لا توجد فترة متاحة بنفس المدة داخل ساعات العمل لهذا اليوم.</p>'}
+      `;
+      box.classList.remove('hidden');
+      saveBtn.disabled = !allowOverride;
+    }
+
+    function applySuggestedSlot(hhmm) {
+      document.getElementById('apptStart').value = hhmm;
+      checkConflictLive();
+      showToast(`تم اختيار الوقت المتاح ${formatArabicTime(hhmm)}`);
+    }
+
+    // ==================== ADD / EDIT MODAL ====================
+    function openAddModal(prefillStart = null, prefillDate = null) {
+      document.getElementById('modalTitle').textContent = 'حجز موعد جديد';
+      document.getElementById('apptForm').reset();
+      document.getElementById('apptId').value = '';
+      document.getElementById('apptDate').value = prefillDate || document.getElementById('selectedDate').value || getTodayISO();
+      document.getElementById('apptStart').value = prefillStart || '09:00';
+      document.getElementById('apptDuration').value = '30';
+      document.getElementById('apptPriority').value = 'عادي';
+      document.getElementById('apptRepeat').value = 'none';
+      document.getElementById('allowOverrideConflict').checked = false;
+      document.getElementById('voiceTranscriptPreview').textContent = 'مثال: «مقابلة مدير مدرسة بلقاس الساعة ١١ لمدة ٤٥ دقيقة»';
+      document.getElementById('apptModal').classList.remove('hidden');
+      checkConflictLive();
+    }
+
+    function editAppointment(id) {
+      const a = appointments.find(item => item.id === id);
+      if (!a) return;
+      document.getElementById('modalTitle').textContent = 'تعديل الموعد';
+      document.getElementById('apptId').value = a.id;
+      document.getElementById('apptDate').value = a.date;
+      document.getElementById('apptStart').value = a.start;
+      document.getElementById('apptDuration').value = String(a.duration || 30);
+      document.getElementById('apptVisitor').value = a.visitor;
+      document.getElementById('apptType').value = a.type;
+      document.getElementById('apptTopic').value = a.topic;
+      document.getElementById('apptStatus').value = a.status;
+      document.getElementById('apptPriority').value = a.priority || 'عادي';
+      document.getElementById('apptRepeat').value = 'none';
+      document.getElementById('apptContact').value = a.contact || '';
+      document.getElementById('apptNotes').value = a.notes || '';
+      document.getElementById('allowOverrideConflict').checked = false;
+      document.getElementById('apptModal').classList.remove('hidden');
+      checkConflictLive();
+    }
+
+    function quickStatusChange(id, newStatus) {
+      const item = appointments.find(a => a.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      saveState();
+      renderAgenda();
+      showToast(`تم تغيير الحالة إلى: ${newStatus}`);
+    }
+
+    function closeModal() {
+      if (speechRecognition && isListeningVoice) {
+        try { speechRecognition.stop(); } catch {}
+      }
+      document.getElementById('apptModal').classList.add('hidden');
+    }
+
+    function saveAppointment(e) {
+      e.preventDefault();
+      const id = document.getElementById('apptId').value;
+      const date = document.getElementById('apptDate').value;
+      const start = document.getElementById('apptStart').value;
+      const duration = Number(document.getElementById('apptDuration').value || 30);
+      const repeat = document.getElementById('apptRepeat').value;
+      const allowOverride = document.getElementById('allowOverrideConflict').checked;
+
+      const conflicts = findConflicts(date, start, duration, id || null);
+      if (conflicts.length > 0 && !allowOverride) {
+        checkConflictLive();
+        showToast('يوجد تضارب في المواعيد! اختر وقتاً متاحاً أو فعّل خيار الطوارئ.', 'error');
+        return;
+      }
+
+      const baseItem = {
+        id: id || ('ag-' + Date.now()),
+        date,
+        start,
+        duration,
+        visitor: document.getElementById('apptVisitor').value.trim(),
+        type: document.getElementById('apptType').value,
+        topic: document.getElementById('apptTopic').value.trim(),
+        status: document.getElementById('apptStatus').value,
+        priority: document.getElementById('apptPriority').value,
+        contact: document.getElementById('apptContact').value.trim(),
+        notes: document.getElementById('apptNotes').value.trim()
+      };
+
+      if (id) {
+        appointments = appointments.map(a => (a.id === id ? baseItem : a));
+        showToast('تم تحديث الموعد بنجاح');
+      } else {
+        const itemsToAdd = [baseItem];
+        if (repeat === 'daily') {
+          for (let d = 1; d <= 5; d++) {
+            const nextDate = addDaysISO(date, d);
+            const dayOfWeek = new Date(nextDate + 'T00:00:00').getDay();
+            if (dayOfWeek === 5) continue;
+            if (findConflicts(nextDate, start, duration, null).length === 0) {
+              itemsToAdd.push({ ...baseItem, id: `ag-${Date.now()}-${d}`, date: nextDate });
+            }
+          }
+        } else if (repeat === 'weekly') {
+          for (let w = 1; w <= 3; w++) {
+            const nextDate = addDaysISO(date, w * 7);
+            if (findConflicts(nextDate, start, duration, null).length === 0) {
+              itemsToAdd.push({ ...baseItem, id: `ag-${Date.now()}-w${w}`, date: nextDate });
+            }
+          }
+        }
+        appointments.push(...itemsToAdd);
+        showToast(itemsToAdd.length > 1 ? `تم حجز ${itemsToAdd.length} مواعيد متكررة` : 'تم حجز الموعد بدون تضارب');
+      }
+
+      document.getElementById('selectedDate').value = date;
+      saveState();
+      renderAgenda();
+      closeModal();
+    }
+
+    function deleteAppointment(id) {
+      appointments = appointments.filter(a => a.id !== id);
+      saveState();
+      renderAgenda();
+      showToast('تم حذف الموعد');
+    }
+
+    function clearAllAppointments() {
+      appointments = [];
+      notifiedKeys.clear();
+      alertSnoozeMap = {};
+      saveState();
+      renderAgenda();
+      showToast('تم حذف جميع المواعيد');
+    }
+
+    function resetDemoData() {
+      appointments = DEFAULT_APPOINTMENTS.map(a => ({ ...a, date: getTodayISO() }));
+      saveState();
+      document.getElementById('selectedDate').value = getTodayISO();
+      renderAgenda();
+      showToast('تمت استعادة المواعيد الافتراضية لليوم');
+    }
+
+    // ==================== VOICE DICTATION ====================
+    function initVoiceRecognition() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        const badge = document.getElementById('voiceStatusBadge');
+        const btn = document.getElementById('voiceDictateBtn');
+        if (badge) badge.textContent = 'غير مدعوم';
+        if (btn) btn.disabled = true;
+        return null;
+      }
+      const rec = new SR();
+      rec.lang = 'ar-EG';
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+
+      rec.onstart = () => {
+        isListeningVoice = true;
+        document.getElementById('voiceStatusBadge').textContent = 'جاري الاستماع...';
+        document.getElementById('voiceDictateBtn').textContent = '⏹ إيقاف';
+      };
+
+      rec.onresult = (event) => {
+        let transcript = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        transcript = normalizeArabicDigits(transcript.trim());
+        document.getElementById('voiceTranscriptPreview').textContent = `النص المسموع: «${transcript}»`;
+        if (event.results[event.results.length - 1].isFinal) {
+          applyVoiceTranscript(transcript, voiceTargetMode);
+        }
+      };
+
+      rec.onerror = (event) => {
+        isListeningVoice = false;
+        document.getElementById('voiceStatusBadge').textContent = 'تنبيه';
+        document.getElementById('voiceDictateBtn').textContent = '🎙️ إملاء الموعد';
+        const err = event && event.error ? event.error : '';
+        showToast(err === 'not-allowed' ? 'يرجى السماح بالوصول إلى الميكروفون' : 'تعذر التقاط الصوت', 'error');
+      };
+
+      rec.onend = () => {
+        isListeningVoice = false;
+        const badge = document.getElementById('voiceStatusBadge');
+        const btn = document.getElementById('voiceDictateBtn');
+        if (badge && badge.textContent === 'جاري الاستماع...') badge.textContent = 'جاهز';
+        if (btn) btn.textContent = '🎙️ إملاء الموعد';
+      };
+      return rec;
+    }
+
+    function toggleVoiceDictation(mode = 'smart') {
+      if (!speechRecognition) speechRecognition = initVoiceRecognition();
+      if (!speechRecognition) {
+        showToast('الإدخال الصوتي غير مدعوم في هذا المتصفح', 'error');
+        return;
+      }
+      if (isListeningVoice) {
+        try { speechRecognition.stop(); } catch {}
+        return;
+      }
+      voiceTargetMode = mode;
+      try { speechRecognition.start(); } catch { showToast('الميكروفون قيد التشغيل بالفعل', 'error'); }
+    }
+
+    function parseArabicDurationMinutes(rawText) {
+      const text = normalizeArabicDigits(rawText);
+      if (/ساعتين|ساعتان/.test(text)) return 120;
+      if (/ساعة ونصف|ساعه ونص/.test(text)) return 90;
+      if (/ساعة|ساعه/.test(text)) return 60;
+      const m = text.match(/(?:لمدة|مدة)\s*(\d{1,3})\s*(?:دقيقة|دقيقه|دقايق)?/);
+      if (m) {
+        const val = Number(m[1]);
+        const allowed = [15, 30, 45, 60, 90, 120];
+        return allowed.reduce((prev, curr) => Math.abs(curr - val) < Math.abs(prev - val) ? curr : prev);
+      }
+      return null;
+    }
+
+    function parseArabicTimeHHMM(rawText) {
+      const text = normalizeArabicDigits(rawText);
+      const timeMatch = text.match(/(?:الساعة|الساعه)\s*(\d{1,2})(?::(\d{1,2})|\s*(?:و|ونصف|ونص|وربع|إلا ربع)?)?\s*(صباحا|صباحاً|مساء|مساءً|عصرا|عصراً|ظهرا|ظهراً)?/);
+      if (!timeMatch) return null;
+      let hour = Number(timeMatch[1]);
+      let minute = timeMatch[2] ? Number(timeMatch[2]) : 0;
+      if (/ونصف|ونص/.test(text)) minute = 30;
+      else if (/وربع/.test(text)) minute = 15;
+      else if (/إلا ربع/.test(text)) { hour = Math.max(1, hour - 1); minute = 45; }
+
+      const period = timeMatch[3] || '';
+      if (/مساء|عصر|ظهر/.test(period) && hour < 12) hour += 12;
+      if (!period && hour >= 1 && hour <= 3) hour += 12;
+      if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
+      return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+    }
+
+    function applyVoiceTranscript(transcript, mode) {
+      const topicEl = document.getElementById('apptTopic');
+      const visitorEl = document.getElementById('apptVisitor');
+      const typeEl = document.getElementById('apptType');
+      const priorityEl = document.getElementById('apptPriority');
+
+      if (mode === 'topic') {
+        topicEl.value = topicEl.value ? `${topicEl.value} ${transcript}`.trim() : transcript;
+        showToast('تمت إضافة الموضوع بالصوت');
+        return;
+      }
+
+      const detectedTime = parseArabicTimeHHMM(transcript);
+      if (detectedTime) document.getElementById('apptStart').value = detectedTime;
+
+      const detectedDuration = parseArabicDurationMinutes(transcript);
+      if (detectedDuration) document.getElementById('apptDuration').value = String(detectedDuration);
+
+      if (/عاجل|طارئ|فوري/.test(transcript)) priorityEl.value = 'عاجل';
+      else if (/مهم/.test(transcript)) priorityEl.value = 'مهم';
+
+      if (/امتحان|امتحانات|كنترول|مطبعة|مطبعه|شهادة اعدادية|الشهادة الإعدادية/.test(transcript)) typeEl.value = 'متابعة امتحانات / كنترول';
+      else if (/أمن|امن|سلامة|سلامه|طوارئ|شرطة|شرطه|دفاع مدني/.test(transcript)) typeEl.value = 'أمن وسلامة / طوارئ';
+      else if (/قانونية|قانونيه|تحقيق|تحقيقات|مذكرة|مذكره|مذكرات/.test(transcript)) typeEl.value = 'شؤون قانونية / تحقيقات';
+      else if (/مديرية|مديريه|وزارة|وزاره|وكيل الوزارة|وكيل أول/.test(transcript)) typeEl.value = 'تنسيق مع المديرية / الوزارة';
+      else if (/تكريم|مبادرة|مبادره/.test(transcript)) typeEl.value = 'تكريم / مبادرة';
+      else if (/مؤتمر|ندوة|ندوه|ورشة|ورشه|تدريب/.test(transcript)) typeEl.value = 'مؤتمر / ندوة';
+      else if (/توجيه|إشراف|اشراف|موجه|موجهين/.test(transcript)) typeEl.value = 'توجيه / إشراف';
+      else if (/بث مباشر|إعلام|اعلام|صحافة|صحافه|صحفي|تغطية/.test(transcript)) typeEl.value = 'بث مباشر / إعلام';
+      else if (/صيانة|صيانه|مشروعات|مشاريع|أبنية|ابنيه/.test(transcript)) typeEl.value = 'صيانة / مشروعات';
+      else if (/مقابلة خاصة|مقابله خاصه|مواطن|مواطنين/.test(transcript)) typeEl.value = 'مقابلة خاصة / مواطن';
+      else if (/لجنة|اجتماع/.test(transcript)) typeEl.value = 'لجنة / اجتماع';
+      else if (/زيارة|ميدان/.test(transcript)) typeEl.value = 'زيارة ميدانية';
+      else if (/شكوى|ولي أمر/.test(transcript)) typeEl.value = 'شكوى / ولي أمر';
+      else if (/اتصال|فيديو|هاتف/.test(transcript)) typeEl.value = 'اتصال / فيديو';
+      else if (/حفلة|حفل/.test(transcript)) typeEl.value = 'حفلة';
+      else if (/تقييم|مسابقة|مسابقه/.test(transcript)) typeEl.value = 'تقييم مسابقة';
+      else typeEl.value = 'مقابلة رسمية';
+
+      if (!visitorEl.value.trim()) {
+        const partyMatch = transcript.match(/(?:مدير(?:\s+مدرسة)?|توجيه|الشؤون القانونية|التخطيط|المتابعة)[^،.\n]*/);
+        if (partyMatch) visitorEl.value = partyMatch[0].trim();
+      }
+
+      topicEl.value = transcript;
+      checkConflictLive();
+      showToast('تم تعبئة بيانات الموعد بالصوت وفحص التعارض');
+    }
+
+    // ==================== NOTIFICATIONS ====================
+    function playChimeSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [587.33, 880].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.18 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.18 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.18);
+          osc.stop(now + idx * 0.18 + 0.6);
+        });
+      } catch {}
+    }
+
+    function updateNotificationButton() {
+      const btn = document.getElementById('notifPermBtn');
+      if (!btn) return;
+      if (!('Notification' in window)) {
+        btn.innerHTML = '<span>تنبيه الصفحة نشط</span><span>🔔</span>';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        btn.innerHTML = '<span>التنبيهات مفعّلة</span><span>✅</span>';
+        btn.className = 'w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm font-bold text-emerald-900 cursor-pointer';
+      }
+    }
+
+    async function requestNotificationPermission() {
+      if (!('Notification' in window)) {
+        playChimeSound();
+        showToast('تنبيهات الصفحة والصوت تعمل تلقائياً');
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        updateNotificationButton();
+        if (perm === 'granted') {
+          playChimeSound();
+          showToast('تم تفعيل إشعارات المتصفح عند حلول الموعد');
+        } else {
+          showToast('سيتم التنبيه داخل الصفحة وبالصوت عند حلول الموعد');
+        }
+      } catch {
+        showToast('تعذر طلب إذن الإشعارات', 'error');
+      }
+    }
+
+    function triggerDueAlert(appt) {
+      activeDueAppointment = appt;
+      document.getElementById('dueAlertTime').textContent = `${appt.date} — ${formatArabicTime(appt.start)}`;
+      document.getElementById('dueAlertType').textContent = appt.type || 'موعد';
+      document.getElementById('dueAlertVisitor').textContent = appt.visitor || 'موعد مكتب المدير العام';
+      document.getElementById('dueAlertTopic').textContent = appt.topic || '';
+      document.getElementById('dueAlertMeta').textContent = appt.contact ? `القاعة / التواصل: ${appt.contact}` : '';
+      document.getElementById('dueAlertNotes').textContent = appt.notes ? `ملاحظات: ${appt.notes}` : '';
+      document.getElementById('dueAlertModal').classList.remove('hidden');
+      playChimeSound();
+      showToast(`🔔 حان الآن موعد: ${appt.visitor}`);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('موعد مكتب المدير العام — إدارة بلقاس', {
+            body: `${formatArabicTime(appt.start)} | ${appt.visitor}: ${appt.topic}`,
+            tag: `${appt.id}-${appt.date}-${appt.start}`
+          });
+        } catch {}
+      }
+    }
+
+    function dismissDueAlert() {
+      document.getElementById('dueAlertModal').classList.add('hidden');
+      activeDueAppointment = null;
+    }
+
+    function markActiveDueAsOngoing() {
+      if (activeDueAppointment) quickStatusChange(activeDueAppointment.id, 'جارية الآن');
+      dismissDueAlert();
+    }
+
+    function snoozeDueAlert(minutes) {
+      if (activeDueAppointment) {
+        const key = `${activeDueAppointment.id}-${activeDueAppointment.date}-${activeDueAppointment.start}`;
+        alertSnoozeMap[key] = Date.now() + minutes * 60000;
+        notifiedKeys.delete(key);
+        showToast(`سيتم التذكير مجدداً بعد ${minutes} دقائق`);
+      }
+      dismissDueAlert();
+    }
+
+    function checkDueAppointments() {
+      const now = new Date();
+      const today = getTodayISO();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      for (const a of appointments) {
+        if (a.date !== today || a.status === 'مؤجل' || a.status === 'منتهي') continue;
+        const startMins = timeToMinutes(a.start);
+        const key = `${a.id}-${a.date}-${a.start}`;
+        if (notifiedKeys.has(key)) continue;
+        if (Date.now() < (alertSnoozeMap[key] || 0)) continue;
+        if (nowMins >= startMins && nowMins - startMins <= 2) {
+          notifiedKeys.add(key);
+          triggerDueAlert(a);
+          break;
+        }
+      }
+    }
+
+    // ==================== DATE & BADGES ====================
+    function shiftDate(days) {
+      const cur = document.getElementById('selectedDate').value || getTodayISO();
+      document.getElementById('selectedDate').value = addDaysISO(cur, days);
+      renderAgenda();
+    }
+
+    function goToday() {
+      document.getElementById('selectedDate').value = getTodayISO();
+      renderAgenda();
+    }
+
+    function statusBadge(status) {
+      if (status === 'مؤكد') return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+      if (status === 'جارية الآن') return 'bg-sky-100 text-sky-900 border-sky-300';
+      if (status === 'قيد الانتظار') return 'bg-amber-100 text-amber-800 border-amber-200';
+      if (status === 'منتهي') return 'bg-slate-100 text-slate-700 border-slate-200';
+      return 'bg-stone-100 text-stone-600 border-stone-200';
+    }
+
+    function priorityBadge(priority) {
+      if (priority === 'عاجل') return 'bg-rose-100 text-rose-800 border-rose-200';
+      if (priority === 'مهم') return 'bg-amber-100 text-amber-900 border-amber-200';
+      return 'bg-slate-100 text-slate-600 border-slate-200';
+    }
+
+    function typeBadge(type) {
+      const styles = {
+        'مقابلة رسمية': 'bg-slate-100 text-slate-800 border-slate-300',
+        'لجنة / اجتماع': 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        'زيارة ميدانية': 'bg-teal-50 text-teal-800 border-teal-200',
+        'شكوى / ولي أمر': 'bg-orange-50 text-orange-800 border-orange-200',
+        'اتصال / فيديو': 'bg-cyan-50 text-cyan-800 border-cyan-200',
+        'حفلة': 'bg-pink-50 text-pink-800 border-pink-200',
+        'تقييم مسابقة': 'bg-fuchsia-50 text-fuchsia-800 border-fuchsia-200',
+        'متابعة امتحانات / كنترول': 'bg-red-50 text-red-900 border-red-200',
+        'أمن وسلامة / طوارئ': 'bg-rose-100 text-rose-900 border-rose-300',
+        'شؤون قانونية / تحقيقات': 'bg-violet-50 text-violet-900 border-violet-200',
+        'تنسيق مع المديرية / الوزارة': 'bg-blue-50 text-blue-900 border-blue-200',
+        'تكريم / مبادرة': 'bg-yellow-50 text-yellow-900 border-yellow-300',
+        'مؤتمر / ندوة': 'bg-purple-50 text-purple-900 border-purple-200',
+        'توجيه / إشراف': 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        'بث مباشر / إعلام': 'bg-sky-50 text-sky-900 border-sky-200',
+        'صيانة / مشروعات': 'bg-amber-50 text-amber-900 border-amber-200',
+        'مقابلة خاصة / مواطن': 'bg-stone-100 text-stone-800 border-stone-300'
+      };
+      return styles[type] || 'bg-white text-slate-700 border-slate-200';
+    }
+
+    function matchesFilters(a, typeFilter, statusFilter, priorityFilter, q) {
+      if (typeFilter !== 'الكل' && a.type !== typeFilter) return false;
+      if (statusFilter !== 'الكل' && a.status !== statusFilter) return false;
+      if (priorityFilter !== 'الكل' && (a.priority || 'عادي') !== priorityFilter) return false;
+      if (q) {
+        const hay = `${a.visitor} ${a.topic} ${a.type} ${a.contact || ''} ${a.notes || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderAgenda() {
+      const date = document.getElementById('selectedDate').value || getTodayISO();
+      const typeFilter = document.getElementById('filterType').value;
+      const statusFilter = document.getElementById('filterStatus').value;
+      const priorityFilter = document.getElementById('filterPriority').value;
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      document.getElementById('timelineDateTitle').textContent = date;
+      document.getElementById('stat-day-label').textContent = date;
+      document.getElementById('printDateRange').textContent = `تاريخ العرض: ${date}`;
+
+      const dayAll = appointments
+        .filter(a => a.date === date)
+        .sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+
+      const dayFiltered = dayAll.filter(a => matchesFilters(a, typeFilter, statusFilter, priorityFilter, q));
+
+      // Conflicts on selected date
+      const conflictingIds = new Set();
+      const conflictPairs = [];
+      for (let i = 0; i < dayAll.length; i++) {
+        for (let j = i + 1; j < dayAll.length; j++) {
+          const a = dayAll[i], b = dayAll[j];
+          if (a.status === 'مؤجل' || b.status === 'مؤجل' || a.status === 'منتهي' || b.status === 'منتهي') continue;
+          const aS = timeToMinutes(a.start), aE = aS + Number(a.duration || 30);
+          const bS = timeToMinutes(b.start), bE = bS + Number(b.duration || 30);
+          if (aS < bE && aE > bS) {
+            conflictingIds.add(a.id);
+            conflictingIds.add(b.id);
+            conflictPairs.push(`${a.visitor} (${a.start}) مع ${b.visitor} (${b.start})`);
+          }
+        }
+      }
+
+      const alertBanner = document.getElementById('conflictAlertBanner');
+      const kpiCard = document.getElementById('kpiConflictCard');
+      const confBadge = document.getElementById('stat-conflicts-badge');
+      const confSub = document.getElementById('stat-conflicts-sub');
+      if (conflictPairs.length > 0) {
+        alertBanner.classList.remove('hidden');
+        document.getElementById('conflictDetailsText').textContent = 'تداخل بين: ' + conflictPairs.join(' | ');
+        kpiCard.className = 'bg-rose-50/95 text-slate-900 rounded-2xl p-4 shadow-card border-r-4 border-rose-600';
+        confBadge.textContent = `${conflictingIds.size} تعارض`;
+        confBadge.classList.remove('hidden');
+        confSub.textContent = 'يرجى مراجعة التداخل الزمني';
+      } else {
+        alertBanner.classList.add('hidden');
+        kpiCard.className = 'bg-white/95 text-slate-900 rounded-2xl p-4 shadow-card border-r-4 border-indigo-600';
+        confBadge.classList.add('hidden');
+        confSub.textContent = 'لا توجد تعارضات زمنية';
+      }
+
+      // KPI Stats
+      const totalMins = dayAll.reduce((sum, a) => sum + ((a.status === 'مؤجل') ? 0 : Number(a.duration || 30)), 0);
+      document.getElementById('stat-day-count').textContent = dayAll.length;
+      document.getElementById('stat-confirmed').textContent = dayAll.filter(a => a.status === 'مؤكد' || a.status === 'جارية الآن').length;
+      document.getElementById('stat-urgent').textContent = dayAll.filter(a => a.priority === 'عاجل').length;
+      document.getElementById('stat-hours').textContent = (totalMins / 60).toFixed(1);
+
+      renderDashboardTable();
+      renderDistribution(dayAll);
+      renderDayTimeline(date, dayFiltered, dayAll, conflictingIds);
+      renderWeekView(date, typeFilter, statusFilter, priorityFilter, q);
+      renderListView(typeFilter, statusFilter, priorityFilter, q);
+    }
+
+    function renderDashboardTable() {
+      const date = document.getElementById('selectedDate').value || getTodayISO();
+      const rawQ = (document.getElementById('dashboardSearchInput').value || '').trim().toLowerCase();
+      const typeVal = document.getElementById('dashboardTypeFilter').value || 'الكل';
+
+      const list = appointments
+        .filter(a => a.date === date)
+        .filter(a => typeVal === 'الكل' || a.type === typeVal)
+        .filter(a => !rawQ || `${a.visitor} ${a.topic} ${a.type} ${a.contact || ''} ${a.notes || ''}`.toLowerCase().includes(rawQ))
+        .sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+
+      const tbody = document.getElementById('dashboardAppointmentsBody');
+      tbody.innerHTML = list.map(a => `
+        <tr ondblclick="editAppointment('${a.id}')" class="hover:bg-emerald-50/70 transition cursor-pointer">
+          <td class="py-2 px-3 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-lg text-xs font-black bg-blue-50 text-blue-800 border border-blue-200">${formatArabicTime(a.start)}</span>
+          </td>
+          <td class="py-2 px-3 font-bold text-slate-900">
+            ${escapeHTML(a.visitor)}
+            <div class="text-[11px] text-slate-500 font-semibold line-clamp-1">${escapeHTML(a.topic)}</div>
+          </td>
+          <td class="py-2 px-3 text-xs"><span class="px-2 py-0.5 rounded-md border font-bold ${typeBadge(a.type)}">${escapeHTML(a.type)}</span></td>
+          <td class="py-2 px-3 text-xs"><span class="px-2 py-0.5 rounded-md border font-bold ${statusBadge(a.status)}">${escapeHTML(a.status)}</span></td>
+          <td class="py-2 px-3 text-center">
+            <button type="button" onclick="editAppointment('${a.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">تعديل</button>
+          </td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" class="py-8 text-center text-slate-400 font-bold">لا توجد مواعيد مطابقة لهذا اليوم</td></tr>`;
+
+      document.getElementById('dashboardResultCount').textContent = `عرض ${list.length} موعد في يوم ${date}`;
+
+      // Dashboard Free Slots Quick Preview
+      const dashFree = [];
+      for (let m = 8 * 60; m + 30 <= 15 * 60; m += 30) {
+        const hhmm = minutesToTime(m);
+        if (findConflicts(date, hhmm, 30, null).length === 0) dashFree.push(hhmm);
+      }
+      const dashFreeEl = document.getElementById('dashFreeSlotsList');
+      if (dashFreeEl) {
+        dashFreeEl.innerHTML = dashFree.slice(0, 6).map(s => `
+          <button type="button" onclick="openAddModal('${s}', '${date}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-700 text-emerald-900 hover:text-white border border-emerald-200 text-[11px] font-bold transition cursor-pointer">
+            ${formatArabicTime(s)}
+          </button>
+        `).join('') || '<span class="text-xs text-slate-400">اليوم ممتلئ</span>';
+      }
+    }
+
+    function renderDistribution(dayAll) {
+      const typeBars = document.getElementById('typeDistributionBars');
+      const statusBars = document.getElementById('statusDistributionBars');
+      const typeSummary = document.getElementById('typeDistSummary');
+      const statusSummary = document.getElementById('statusDistSummary');
+
+      if (!dayAll.length) {
+        typeBars.innerHTML = '<p class="text-slate-400 font-bold">لا توجد بيانات لليوم المحدد.</p>';
+        statusBars.innerHTML = '<p class="text-slate-400 font-bold">لا توجد حالات مسجلة.</p>';
+        typeSummary.textContent = '0 موعد';
+        statusSummary.textContent = '';
+        return;
+      }
+
+      const byType = {};
+      const byStatus = {};
+      dayAll.forEach(a => {
+        byType[a.type] = (byType[a.type] || 0) + 1;
+        byStatus[a.status] = (byStatus[a.status] || 0) + 1;
+      });
+
+      typeSummary.textContent = `${Object.keys(byType).length} تصنيفات`;
+      typeBars.innerHTML = Object.entries(byType).map(([label, count]) => {
+        const pct = Math.round((count / dayAll.length) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>${escapeHTML(label)}</span>
+              <span>${count} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full bg-emerald-700 rounded-full" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      statusSummary.textContent = `إجمالي: ${dayAll.length}`;
+      statusBars.innerHTML = Object.entries(byStatus).map(([st, count]) => `
+        <span class="px-3.5 py-2 rounded-xl border font-extrabold ${statusBadge(st)}">${escapeHTML(st)}: ${count}</span>
+      `).join('');
+    }
+
+    function renderDayTimeline(date, dayFiltered, dayAll, conflictingIds) {
+      const timeline = document.getElementById('timelineContainer');
+      const hours = [8, 9, 10, 11, 12, 13, 14];
+      const now = new Date();
+      const isToday = date === getTodayISO();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      timeline.innerHTML = hours.map(h => {
+        const slotStart = h * 60;
+        const slotEnd = (h + 1) * 60;
+        const label = formatArabicTime(`${String(h).padStart(2, '0')}:00`);
+        const slotAppts = dayFiltered.filter(a => {
+          const aS = timeToMinutes(a.start);
+          const aE = aS + Number(a.duration || 30);
+          return aS < slotEnd && aE > slotStart;
+        });
+
+        const showNowLine = isToday && nowMins >= slotStart && nowMins < slotEnd;
+        const nowPct = ((nowMins - slotStart) / 60) * 100;
+
+        return `
+          <div class="grid grid-cols-12 min-h-[82px] relative">
+            ${showNowLine ? `<div class="now-line" style="top:${nowPct}%"></div>` : ''}
+            <div class="col-span-3 sm:col-span-2 bg-slate-50 px-3 py-3 text-xs font-extrabold text-slate-800 border-l border-slate-100 flex items-start justify-between">
+              <span>${label}</span>
+            </div>
+            <div class="col-span-9 sm:col-span-10 p-2.5 space-y-2">
+              ${slotAppts.length === 0 ? `
+                <button type="button" onclick="openAddModal('${String(h).padStart(2, '0')}:00', '${date}')" class="w-full text-right px-3 py-2.5 rounded-xl border border-dashed border-slate-200 hover:border-emerald-600 hover:bg-emerald-50/50 text-xs text-slate-400 hover:text-emerald-800 transition cursor-pointer">
+                  + فترة متاحة للحجز (${String(h).padStart(2, '0')}:00)
+                </button>
+              ` : slotAppts.map(a => {
+                const hasConflict = conflictingIds.has(a.id);
+                const endStr = minutesToTime(timeToMinutes(a.start) + Number(a.duration || 30));
+                return `
+                  <div class="rounded-xl p-3 border ${hasConflict ? 'bg-rose-50 border-rose-300' : 'bg-emerald-50/60 border-emerald-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-xs font-extrabold text-slate-900">${formatArabicTime(a.start)} – ${formatArabicTime(endStr)}</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${typeBadge(a.type)}">${escapeHTML(a.type)}</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${priorityBadge(a.priority || 'عادي')}">${escapeHTML(a.priority || 'عادي')}</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${statusBadge(a.status)}">${escapeHTML(a.status)}</span>
+                        ${hasConflict ? '<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-rose-600 text-white">تضارب!</span>' : ''}
+                      </div>
+                      <p class="font-extrabold text-slate-900 text-sm">${escapeHTML(a.visitor)}</p>
+                      <p class="text-xs text-slate-600">${escapeHTML(a.topic)}</p>
+                      ${a.contact ? `<p class="text-[11px] text-slate-500">📍 ${escapeHTML(a.contact)}</p>` : ''}
+                    </div>
+                    <div class="no-print flex flex-wrap items-center gap-1.5 shrink-0">
+                      <select onchange="quickStatusChange('${a.id}', this.value)" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-700 cursor-pointer">
+                        ${['مؤكد', 'قيد الانتظار', 'جارية الآن', 'منتهي', 'مؤجل'].map(st => `<option value="${st}" ${a.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                      <button type="button" onclick="editAppointment('${a.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">تعديل</button>
+                      <button type="button" onclick="deleteAppointment('${a.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-bold text-rose-700 cursor-pointer">حذف</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const freeSlots = [];
+      for (let m = 8 * 60; m + 30 <= 15 * 60; m += 30) {
+        const hhmm = minutesToTime(m);
+        if (findConflicts(date, hhmm, 30, null).length === 0) freeSlots.push(hhmm);
+      }
+      document.getElementById('freeSlotsCount').textContent = freeSlots.length;
+      document.getElementById('freeSlotsList').innerHTML = freeSlots.length
+        ? freeSlots.map(s => `
+            <button type="button" onclick="openAddModal('${s}', '${date}')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-700 text-emerald-900 hover:text-white border border-emerald-200 text-xs font-bold transition cursor-pointer">
+              ${formatArabicTime(s)}
+            </button>
+          `).join('')
+        : '<span class="text-xs text-slate-400">اليوم ممتلئ بالكامل</span>';
+
+      const listEl = document.getElementById('dayAppointmentsList');
+      const emptyEl = document.getElementById('emptyDayList');
+      if (dayAll.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        listEl.innerHTML = dayAll.map(a => `
+          <div class="p-3 rounded-xl border ${conflictingIds.has(a.id) ? 'border-rose-300 bg-rose-50/60' : 'border-slate-200 bg-slate-50/70'} flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-extrabold text-slate-900">${formatArabicTime(a.start)} (${a.duration} د)</p>
+              <p class="text-xs font-bold text-slate-800 mt-0.5">${escapeHTML(a.visitor)}</p>
+              <p class="text-[11px] text-slate-500">${escapeHTML(a.topic)}</p>
+            </div>
+            <button type="button" onclick="editAppointment('${a.id}')" class="text-xs font-bold text-emerald-700 hover:underline shrink-0 cursor-pointer">تعديل</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderWeekView(selectedDate, typeFilter, statusFilter, priorityFilter, q) {
+      const d = new Date(selectedDate + 'T00:00:00');
+      const jsDay = d.getDay();
+      const diffToSat = (jsDay + 1) % 7;
+      const satISO = addDaysISO(selectedDate, -diffToSat);
+      const thuISO = addDaysISO(satISO, 5);
+      document.getElementById('weekRangeLabel').textContent = `من السبت ${satISO} إلى الخميس ${thuISO}`;
+
+      const dayNames = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+      document.getElementById('weekGridContainer').innerHTML = dayNames.map((name, idx) => {
+        const dayISO = addDaysISO(satISO, idx);
+        const items = appointments
+          .filter(a => a.date === dayISO && matchesFilters(a, typeFilter, statusFilter, priorityFilter, q))
+          .sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+        const isSelected = dayISO === selectedDate;
+        return `
+          <div class="p-3 space-y-2.5 min-h-[260px] ${isSelected ? 'bg-emerald-50/50' : ''}">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div>
+                <p class="text-xs font-black text-slate-900">${name}</p>
+                <p class="text-[11px] text-slate-400">${dayISO}</p>
+              </div>
+              <button type="button" onclick="openAddModal('09:00', '${dayISO}')" class="text-xs font-bold px-2 py-1 rounded-lg bg-slate-100 hover:bg-emerald-700 hover:text-white transition cursor-pointer">+</button>
+            </div>
+            ${items.length ? items.map(a => `
+              <div onclick="editAppointment('${a.id}')" class="cursor-pointer p-2.5 rounded-xl border border-slate-200 hover:border-emerald-600 bg-white space-y-1 transition shadow-sm">
+                <div class="flex items-center justify-between text-[11px] font-extrabold">
+                  <span class="text-emerald-800">${formatArabicTime(a.start)}</span>
+                  <span class="px-1.5 py-0.5 rounded border ${priorityBadge(a.priority || 'عادي')}">${escapeHTML(a.priority || 'عادي')}</span>
+                </div>
+                <p class="text-xs font-bold text-slate-900 line-clamp-1">${escapeHTML(a.visitor)}</p>
+                <p class="text-[11px] text-slate-500 line-clamp-2">${escapeHTML(a.topic)}</p>
+              </div>
+            `).join('') : '<p class="text-[11px] text-slate-400 text-center py-6 font-bold">لا توجد مواعيد</p>'}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderListView(typeFilter, statusFilter, priorityFilter, q) {
+      const sortBy = document.getElementById('sortBySelect').value;
+      const priorityRank = { 'عاجل': 0, 'مهم': 1, 'عادي': 2 };
+
+      const rows = appointments
+        .filter(a => matchesFilters(a, typeFilter, statusFilter, priorityFilter, q))
+        .sort((a, b) => {
+          if (sortBy === 'priority') return (priorityRank[a.priority || 'عادي'] ?? 2) - (priorityRank[b.priority || 'عادي'] ?? 2);
+          if (sortBy === 'status') return String(a.status).localeCompare(String(b.status), 'ar');
+          return `${a.date} ${a.start}`.localeCompare(`${b.date} ${b.start}`);
+        });
+
+      const tbody = document.getElementById('registryTableBody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400 text-xs font-bold">لا توجد مواعيد مطابقة للبحث أو التصفية.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(a => `
+        <tr class="hover:bg-emerald-50/50 transition">
+          <td class="px-4 py-3 text-xs font-bold text-slate-900 whitespace-nowrap">${escapeHTML(a.date)}<br><span class="text-emerald-700">${formatArabicTime(a.start)} (${a.duration} د)</span></td>
+          <td class="px-4 py-3 font-bold text-slate-900">${escapeHTML(a.visitor)}${a.contact ? `<br><span class="text-[11px] text-slate-400 font-normal">${escapeHTML(a.contact)}</span>` : ''}</td>
+          <td class="px-4 py-3 text-xs whitespace-nowrap"><span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${typeBadge(a.type)}">${escapeHTML(a.type)}</span></td>
+          <td class="px-4 py-3 text-xs text-slate-700">${escapeHTML(a.topic)}</td>
+          <td class="px-4 py-3 whitespace-nowrap"><span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${priorityBadge(a.priority || 'عادي')}">${escapeHTML(a.priority || 'عادي')}</span></td>
+          <td class="px-4 py-3 whitespace-nowrap"><span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${statusBadge(a.status)}">${escapeHTML(a.status)}</span></td>
+          <td class="no-print px-4 py-3 whitespace-nowrap text-center">
+            <div class="flex items-center justify-center gap-1.5">
+              <button type="button" onclick="editAppointment('${a.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-700 hover:text-white text-xs font-bold cursor-pointer">تعديل</button>
+              <button type="button" onclick="deleteAppointment('${a.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">حذف</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ==================== EXPORT / COPY ====================
+    function copyDailySummary() {
+      const date = document.getElementById('selectedDate').value || getTodayISO();
+      const dayAll = appointments
+        .filter(a => a.date === date)
+        .sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+
+      const lines = [
+        `📋 *أجندة مواعيد مكتب المدير العام — إدارة بلقاس التعليمية*`,
+        `📅 التاريخ: ${date}`,
+        `👤 المدير العام: أ. / إيهاب فتح الله محمد القاضى`,
+        `----------------------------------------`
+      ];
+      if (!dayAll.length) {
+        lines.push('لا توجد مواعيد مسجلة لهذا اليوم.');
+      } else {
+        dayAll.forEach((a, i) => {
+          lines.push(`${i + 1}. ${formatArabicTime(a.start)} (${a.duration} د) — *${a.visitor}* [${a.status} | ${a.priority || 'عادي'}]`);
+          lines.push(`   الموضوع: ${a.topic}`);
+        });
+      }
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ ملخص اليوم بصيغة رسمية جاهزة للمشاركة');
+      } catch {
+        showToast('تعذر النسخ التلقائي', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(appointments, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `belqas-gm-agenda-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير الأجندة JSON');
+    }
+
+    function exportCSV() {
+      const headers = ['التاريخ', 'البداية', 'المدة (دقيقة)', 'الجهة / الزائر', 'النوع', 'الأولوية', 'الموضوع', 'الحالة', 'القاعة / التواصل', 'ملاحظات'];
+      const rows = appointments.map(a => [
+        a.date, a.start, a.duration, a.visitor, a.type, a.priority || 'عادي', a.topic, a.status, a.contact || '', a.notes || ''
+      ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `belqas-gm-agenda-${getTodayISO()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير الأجندة CSV');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) throw new Error('Invalid');
+          appointments = parsed;
+          saveState();
+          renderAgenda();
+          showToast('تم استيراد المواعيد بنجاح');
+        } catch {
+          showToast('ملف JSON غير صالح', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // ==================== SHORTCUTS & INIT ====================
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      if (e.key === 'Escape') {
+        closeModal();
+        dismissDueAlert();
+        return;
+      }
+      if (isTyping || document.getElementById('dashboardApp').classList.contains('hidden')) return;
+      if (e.key.toLowerCase() === 'n') {
+        e.preventDefault();
+        openAddModal();
+      } else if (e.key === '/') {
+        e.preventDefault();
+        if (currentTab === 'dashboard') {
+          document.getElementById('dashboardSearchInput').focus();
+        } else {
+          switchTab('list');
+          setTimeout(() => document.getElementById('searchInput').focus(), 100);
+        }
+      }
+    });
+
+    function populateTypeSelects() {
+      const opts = APPOINTMENT_TYPES.map(t => `<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`).join('');
+      document.getElementById('apptType').innerHTML = opts;
+      document.getElementById('filterType').innerHTML = '<option value="الكل">كل الأنواع</option>' + opts;
+      document.getElementById('dashboardTypeFilter').innerHTML = '<option value="الكل">كل الأنواع</option>' + opts;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateTypeSelects();
+      loadState();
+      initVoiceRecognition();
+      updateNotificationButton();
+      document.getElementById('selectedDate').value = getTodayISO();
+      document.getElementById('allowOverrideConflict').addEventListener('change', checkConflictLive);
+      renderAgenda();
+      checkDueAppointments();
+      setInterval(checkDueAppointments, 15000);
+      setInterval(() => {
+        if (currentTab === 'day') renderAgenda();
+      }, 60000);
+    });
+  </script>
+</body>
+</html>
